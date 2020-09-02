@@ -46,9 +46,9 @@ After initialising Ometria, make sure you do the same thing for [Firebase Cloud 
 import Ometria
 
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-Ometria.initialize(apiToken: "OMETRIA_API_TOKEN")
-FirebaseApp.configure()
-return
+    Ometria.initialize(apiToken: "OMETRIA_API_TOKEN")
+    FirebaseApp.configure()
+    return
 }
 ```
 By default, Ometria logs any errors encountered during runtime. You can enable advanced logging if you want more information on what is happening in the background. In order to enable logging, you will be required to add the following line after initialising the library:
@@ -124,8 +124,6 @@ trackProductCategoryViewedEvent(category: String)
 
 The value is opaque, and is only used to create segments and automation campaigns in the Ometria app. Stick to non-localised, predictable, human readable slugs. E.g. "womens-footwear".
 
-*   **Product Added to Wishlist** - The user has added this product to their wishlist.
-
 #### Wishlist events
 
 The user has added this product to their wishlist:
@@ -196,7 +194,7 @@ Tracking a user's independent screen views helps us track engagement of a user w
 The common ecommerce screens all have their own top-level event: basket viewed, list of products viewed, etc. However, your app may have a specific type of page that is useful for marketers to track engagement of. Imagine a type of promotion, where viewing the screen indicates interest in the promotion, which marketing might later want to follow up on. To track these custom screens, use the _Screen Viewed_ event:
 
 ```swift
-trackScreenViewedEvent(screenName: String, additionalInfo: [String: Codable])
+trackScreenViewedEvent(screenName: String, additionalInfo: [String: Any])
 ```
 
 #### Custom events
@@ -206,7 +204,7 @@ Your app may have specific flows or pages that are of interest to the marketing 
 Check with the marketing team about the specifics, and what they might need. Especially if they're already using Ometria for e-mail, they will know about automation campaigns and custom events.
 
 ```swift
-trackCustomEvent(customEventType: String, additionalInfo: [String: Codable])
+trackCustomEvent(customEventType: String, additionalInfo: [String: Any])
 ```
 
 ### `OmetriaBasket`
@@ -307,7 +305,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     func getNotificationSettings() {
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             print("Notification settings: \(settings)")
-            guard #available(iOS 12.0, \*), settings.authorizationStatus == .provisional ||
+            guard #available(iOS 12.0, *), settings.authorizationStatus == .provisional ||
             settings.authorizationStatus == .authorized else {
                 return
             }
@@ -357,24 +355,24 @@ If you try to run `pod install` and then build the extension, you will get some 
  platform :ios, '10.0'
 
 target 'OmetriaSample' do
-use_frameworks!
+  use_frameworks!
 
-pod 'Ometria', :path => '../../SDK'
+  pod 'Ometria', :path => '../../SDK'
 
-target 'OmetriaSampleNotificationService' do
-pod 'Ometria', :path => '../../SDK'
-end
+  target 'OmetriaSampleNotificationService' do
+    pod 'Ometria', :path => '../../SDK'
+  end
 
-end
+  end
 
 post_install do |installer|
-installer.pods_project.targets.each do |target|
-if target.name == 'Ometria'
-target.build_configurations.each do |config|
-config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'No'
-end
-end
-end
+  installer.pods_project.targets.each do |target|
+    if target.name == 'Ometria'
+      target.build_configurations.each do |config|
+        config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'No'
+      end
+    end
+  end
 end
 ```
 Once you have done this, you will once again be able to run your application and the extension you have just created.
