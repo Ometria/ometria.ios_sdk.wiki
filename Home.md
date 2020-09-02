@@ -389,4 +389,4 @@ class NotificationService: OmetriaNotificationServiceExtension {
 }
 ```
 
-Now you are able to receive notifications from Ometria and you are also be able to see the images that are attached to your notifications.
+Now you are able to receive notifications from Ometria and you are also to see the images that are attached to your notifications.
