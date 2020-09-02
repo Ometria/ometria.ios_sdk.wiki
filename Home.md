@@ -78,9 +78,9 @@ Tracking events manually is straightforward with Ometria. After the SDK is initi
 let myItem = OmetriaBasketItem(productId: "product-1",
                sku: "sku-product-1",
                quantity: 1,
-               price: 12.0f)
+               price: 12.0)
 let myItems = [myItem]
-let myBasket = OmetriaBasket(totalPrice: 12.0f, currency: "USD", items: myItems)
+let myBasket = OmetriaBasket(totalPrice: 12.0, currency: "USD", items: myItems)
 
 Ometria.sharedInstance().trackBasketUpdatedEvent(basket: myBasket)
 ```
