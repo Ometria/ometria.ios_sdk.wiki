@@ -209,6 +209,27 @@ Check with the marketing team about the specifics, and what they might need. Esp
 trackCustomEvent(customEventType: String, additionalInfo: [String: Codable])
 ```
 
+### `OmetriaBasket`
+
+An object that describes the contents of a shopping basket.
+
+#### Properties
+
+* `currency`: (`String`, required) - A string representing the currency in ISO currency format. e.g. `"USD"`, `"GBP"`
+* `price`: (`float`, required) - A float value representing the pricing.
+* `items`: (`Array[OmetriaBasketItem]`) - An array containing the item entries in this basket.
+
+### `OmetriaBasketItem`
+
+An object representing one entry of a particular item in a basket. It can have its own price and quantity based on different rules and promotions that are being applied.
+
+#### Properties
+
+* `productId`: (`String`, required) - A string representing the unique identifier of this product.
+* `sku`: (`String`, optional) - A string representing the stock keeping unit, which allows identifying a particular item.
+* `quantity`: (`Int`, required) - The number of items that this entry represents.
+* `price`: (`Float`, required) - Float value representing the price for one item. The currency is established by the OmetriaBasket containing this item
+
 ### Automatically Tracked Events
 
 For the record, here are the events that are automatically tracked by the SDK. Linking and initialising the SDK is enough to take advantage of these; no further integration is required.
@@ -246,13 +267,9 @@ Ometria.sharedInstance().clear()
 Ometria has the potential of providing personalized remote notifications for your mobile application, but in order to do so, it needs to be properly set up. To benefit from its full potential you need to cover the following steps:
 
 1.  Enable your app to receive push notifications by creating an appId and enabling the push notifications entitlement.
-
 2.  Setup a [Firebase](https://firebase.google.com/docs/cloud-messaging) account and connect it to Ometria.
-
 3.  Enable Cloud Messaging on your Firebase account and provide your application’s SSL push certificate.
-
 4.  Configure push notifications in your application.
-
 5.  Add a Notification Service Extension to your app in order to enable receiving rich content notifications.
 
 
