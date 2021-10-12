@@ -2,7 +2,7 @@
 
 _October 12th - 2021_
 
-* Added functionality to expose content received in notifications from Ometria
+* Added functionality to expose content received in push notifications from Ometria
 * Updated sample application with new functionality of the SDK
 * Updated README.md
 
