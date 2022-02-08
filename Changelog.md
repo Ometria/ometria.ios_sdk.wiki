@@ -1,3 +1,12 @@
+[v1.2.2](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.2.1)
+
+_February 8th - 2022_
+
+* Added functionality to allow React Native to communicate the exact version of the SDK when flushing events
+* Added support for Firebase v8.x
+* Updated README.md
+
+
 [v1.2.1](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.2.1)
 
 _October 12th - 2021_
