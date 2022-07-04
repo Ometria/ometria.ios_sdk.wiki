@@ -1,6 +1,6 @@
 [v1.2.3](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.2.3)
 
-July 4th - 2022_
+_July 4th - 2022_
 
 * Added ability to recognize and open urls that contain spaces when interacting with push notifications
 * Added method to integrate Ometria SDK without using swizzling. Please consult [documentation](https://github.com/Ometria/ometria.ios_sdk#remove-swizzling) for more info.
