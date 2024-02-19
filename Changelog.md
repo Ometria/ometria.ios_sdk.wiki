@@ -1,3 +1,37 @@
+[v1.5.1](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.5.1)
+
+_Feb 19th - 2024_
+
+* update NotificationServiceExtension functionality
+* expose NotificationServiceExtension functionality to ReactNative
+* refactor NotificationHandler to remove coupling with UNNotificationCenter related objects
+
+
+[v1.5.0](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.5.0)
+
+_Nov 17th - 2023_
+
+* add functionality to track push notifications received in background
+
+
+[v1.4.0](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.4.0)
+
+_May 17th - 2023_
+
+* Refactored components to enable unit testing
+* Added reinitialization support
+
+
+[v1.3.0](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.3.0)
+
+_Nov 16th - 2022_
+
+* Added id property to OmetriaBasket
+* Added variantId property to OmetriaBasketItem
+* Deprecated wishlist events
+* Updated README.md
+
+
 [v1.2.3](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.2.3)
 
 _July 4th - 2022_
