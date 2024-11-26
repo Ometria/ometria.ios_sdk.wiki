@@ -1,3 +1,9 @@
+[v1.7.0](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.7.0)
+
+_Nov 27th - 2024_
+
+* add store identifier capabilities
+
 [v1.5.1](https://github.com/Ometria/ometria.ios_sdk/releases/tag/v1.5.1)
 
 _Feb 19th - 2024_
